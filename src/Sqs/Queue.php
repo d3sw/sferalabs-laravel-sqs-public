@@ -16,12 +16,13 @@ class Queue extends SqsQueue
      * @param string $job
      * @param mixed $data
      * @param string $queue
+     * @param mixed $delay
      * @return string
      */
-    protected function createPayload($job, $queue = null, $data = '')
+    protected function createPayload($job, $queue = null, $data = '', $delay = null)
     {
         if (!$job instanceof DispatcherJob) {
-            return parent::createPayload($job, $queue, $data);
+            return parent::createPayload($job, $queue, $data, $delay);
         }
 
         $handlerJob = $this->getClass($queue) . '@handle';
